@@ -3,6 +3,7 @@ import {useState} from "react";
 import cup from './assets/cup-hot-fill.svg';
 import fork from './assets/fork-knife.svg';
 import OrderDetails from "./components/orderDetails.tsx";
+import Menu from "./components/Menu.tsx";
 
 export interface Item {
     id: string;
@@ -54,22 +55,8 @@ const App = () => {
 
     return (
         <div className="container">
-                <OrderDetails items={items} onRemoveItem={removeItem} onGetTotalPrice={() => getTotalPrice}/>
-            <div className={'added-items'}>
-                {items.map((item) => (
-                    <div className='added-item'
-                         onClick={() => {
-                        addItem(item.id)
-                    }}
-                         key={item.id}>
-                        <img className={'images'} src={item.image} alt={item.name}/>
-                        <div className='added-name'>
-                            <h3>{item.name}</h3>
-                            <p className={'price'}>{item.price} KGZ</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
+                    <OrderDetails items={items} onRemoveItem={removeItem} onGetTotalPrice={() => getTotalPrice}/>
+                    <Menu items={items} onAddItem={addItem}/>
         </div>
     )
 }
