@@ -2,8 +2,9 @@ import './App.css';
 import {useState} from "react";
 import cup from './assets/cup-hot-fill.svg';
 import fork from './assets/fork-knife.svg';
+import OrderDetails from "./components/orderDetails.tsx";
 
-interface Item {
+export interface Item {
     id: string;
     name: string;
     image: string;
@@ -53,20 +54,7 @@ const App = () => {
 
     return (
         <div className="container">
-            <div className={'order-details'}>
-                {items
-                    .filter(item => item.amount > 0)
-                    .map(item => (
-                    <div className={'order-details-inner'}
-                         key={item.id}>
-                        <h3 className={'name'}>{item.name}</h3>
-                        <span className={'amount'}>x {item.amount}</span>
-                        <p className={'price'}>{item.price} KGZ</p>
-                        <button className={'btn'} onClick={() => removeItem(item.id)}>X</button>
-                    </div>
-                )) }
-                <p className={'price'}>Total Price : <b>{getTotalPrice}</b></p>
-            </div>
+                <OrderDetails items={items} onRemoveItem={removeItem} onGetTotalPrice={() => getTotalPrice}/>
             <div className={'added-items'}>
                 {items.map((item) => (
                     <div className='added-item'
